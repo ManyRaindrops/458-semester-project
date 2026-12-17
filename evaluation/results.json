@@ -1,0 +1,1683 @@
+{
+  "catalog_recipes": 6672,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "matching": {
+    "n_cases": 34,
+    "bread": {
+      "accuracy": 0.912,
+      "counts": {
+        "correct": 31,
+        "missed": 0,
+        "wrong match": 2,
+        "false match": 1
+      },
+      "accuracy_by_category": {
+        "exact": 1.0,
+        "plural/case": 1.0,
+        "misspelling": 0.778,
+        "shorthand": 1.0,
+        "extra words": 1.0,
+        "not food / unknown": 0.75
+      }
+    },
+    "exact_baseline": {
+      "accuracy": 0.559,
+      "counts": {
+        "correct": 19,
+        "missed": 15,
+        "wrong match": 0,
+        "false match": 0
+      },
+      "accuracy_by_category": {
+        "exact": 1.0,
+        "plural/case": 1.0,
+        "misspelling": 0.0,
+        "shorthand": 0.5,
+        "extra words": 0.167,
+        "not food / unknown": 1.0
+      }
+    },
+    "mean_bread_ms": 0.32,
+    "cases": [
+      {
+        "category": "exact",
+        "input": "garlic",
+        "acceptable": [
+          "garlic"
+        ],
+        "bread": "garlic",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "garlic",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.1
+      },
+      {
+        "category": "exact",
+        "input": "onion",
+        "acceptable": [
+          "onion"
+        ],
+        "bread": "onion",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "onion",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "exact",
+        "input": "salt",
+        "acceptable": [
+          "salt"
+        ],
+        "bread": "salt",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "salt",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "exact",
+        "input": "butter",
+        "acceptable": [
+          "butter"
+        ],
+        "bread": "butter",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "butter",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "exact",
+        "input": "milk",
+        "acceptable": [
+          "milk"
+        ],
+        "bread": "milk",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "milk",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "exact",
+        "input": "olive oil",
+        "acceptable": [
+          "olive oil"
+        ],
+        "bread": "olive oil",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "olive oil",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "exact",
+        "input": "soy sauce",
+        "acceptable": [
+          "soy sauce"
+        ],
+        "bread": "soy sauce",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "soy sauce",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "exact",
+        "input": "brown sugar",
+        "acceptable": [
+          "brown sugar"
+        ],
+        "bread": "brown sugar",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "brown sugar",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "plural/case",
+        "input": "Onions",
+        "acceptable": [
+          "onion",
+          "onions"
+        ],
+        "bread": "onions",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "onions",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "plural/case",
+        "input": "EGGS",
+        "acceptable": [
+          "egg",
+          "eggs"
+        ],
+        "bread": "eggs",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "eggs",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "plural/case",
+        "input": "Tomatoes",
+        "acceptable": [
+          "tomato",
+          "tomatoes"
+        ],
+        "bread": "tomatoes",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "tomatoes",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "plural/case",
+        "input": "carrots",
+        "acceptable": [
+          "carrot",
+          "carrots"
+        ],
+        "bread": "carrots",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "carrots",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "plural/case",
+        "input": "Potatoes",
+        "acceptable": [
+          "potato",
+          "potatoes"
+        ],
+        "bread": "potatoes",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "potatoes",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "misspelling",
+        "input": "tomatos",
+        "acceptable": [
+          "tomato",
+          "tomatoes"
+        ],
+        "bread": "tomatoes",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.7,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 1.93
+      },
+      {
+        "category": "misspelling",
+        "input": "brocoli",
+        "acceptable": [
+          "broccoli"
+        ],
+        "bread": "broccoli",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.658,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 1.02
+      },
+      {
+        "category": "misspelling",
+        "input": "garlick",
+        "acceptable": [
+          "garlic"
+        ],
+        "bread": "garlic",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "misspelling",
+        "input": "cinamon",
+        "acceptable": [
+          "cinnamon"
+        ],
+        "bread": "cinnamon",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.713,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.99
+      },
+      {
+        "category": "misspelling",
+        "input": "spinnach",
+        "acceptable": [
+          "spinach",
+          "fresh spinach"
+        ],
+        "bread": "spinach",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.685,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.93
+      },
+      {
+        "category": "misspelling",
+        "input": "zuchini",
+        "acceptable": [
+          "zucchini"
+        ],
+        "bread": "zucchini",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.731,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.94
+      },
+      {
+        "category": "misspelling",
+        "input": "parmesean cheese",
+        "acceptable": [
+          "parmesan cheese"
+        ],
+        "bread": "cheese",
+        "bread_outcome": "wrong match",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "misspelling",
+        "input": "mozarella cheese",
+        "acceptable": [
+          "mozzarella cheese"
+        ],
+        "bread": "cheese",
+        "bread_outcome": "wrong match",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "misspelling",
+        "input": "chiken breast",
+        "acceptable": [
+          "chicken breast",
+          "chicken breasts",
+          "boneless skinless chicken breast",
+          "boneless skinless chicken breasts"
+        ],
+        "bread": "chicken breast",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.835,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 1.0
+      },
+      {
+        "category": "shorthand",
+        "input": "chx breast",
+        "acceptable": [
+          "chicken breast",
+          "chicken breasts",
+          "boneless skinless chicken breast",
+          "boneless skinless chicken breasts"
+        ],
+        "bread": "chicken breast",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "shorthand",
+        "input": "green onions",
+        "acceptable": [
+          "green onion",
+          "green onions",
+          "scallion",
+          "scallions"
+        ],
+        "bread": "green onions",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "green onions",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "extra words",
+        "input": "leftover rice",
+        "acceptable": [
+          "rice",
+          "cooked rice",
+          "white rice",
+          "long grain rice"
+        ],
+        "bread": "rice",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "extra words",
+        "input": "2 chicken breasts",
+        "acceptable": [
+          "chicken breast",
+          "chicken breasts",
+          "boneless skinless chicken breast",
+          "boneless skinless chicken breasts"
+        ],
+        "bread": "chicken breasts",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "extra words",
+        "input": "a can of black beans",
+        "acceptable": [
+          "black beans",
+          "black bean"
+        ],
+        "bread": "black beans",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.01
+      },
+      {
+        "category": "extra words",
+        "input": "frozen peas",
+        "acceptable": [
+          "frozen peas",
+          "peas"
+        ],
+        "bread": "peas",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "extra words",
+        "input": "shredded cheddar cheese",
+        "acceptable": [
+          "cheddar cheese",
+          "shredded cheddar cheese"
+        ],
+        "bread": "cheddar cheese",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": null,
+        "baseline_outcome": "missed",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "extra words",
+        "input": "fresh lemon juice",
+        "acceptable": [
+          "lemon juice",
+          "fresh lemon juice"
+        ],
+        "bread": "fresh lemon juice",
+        "bread_outcome": "correct",
+        "bread_confidence": 0.99,
+        "baseline": "fresh lemon juice",
+        "baseline_outcome": "correct",
+        "bread_ms": 0.0
+      },
+      {
+        "category": "not food / unknown",
+        "input": "mysteryfruitxyz",
+        "acceptable": [],
+        "bread": null,
+        "bread_outcome": "correct",
+        "bread_confidence": 0.0,
+        "baseline": null,
+        "baseline_outcome": "correct",
+        "bread_ms": 0.96
+      },
+      {
+        "category": "not food / unknown",
+        "input": "asdfgh",
+        "acceptable": [],
+        "bread": null,
+        "bread_outcome": "correct",
+        "bread_confidence": 0.0,
+        "baseline": null,
+        "baseline_outcome": "correct",
+        "bread_ms": 0.84
+      },
+      {
+        "category": "not food / unknown",
+        "input": "unicorn meat",
+        "acceptable": [],
+        "bread": "chicken meat",
+        "bread_outcome": "false match",
+        "bread_confidence": 0.45,
+        "baseline": null,
+        "baseline_outcome": "correct",
+        "bread_ms": 0.96
+      },
+      {
+        "category": "not food / unknown",
+        "input": "phone charger",
+        "acceptable": [],
+        "bread": null,
+        "bread_outcome": "correct",
+        "bread_confidence": 0.0,
+        "baseline": null,
+        "baseline_outcome": "correct",
+        "bread_ms": 0.97
+      }
+    ]
+  },
+  "ranking": {
+    "n_cases": 20,
+    "bread": {
+      "cases_with_results": 19,
+      "mean_pantry_coverage": 0.489,
+      "mean_items_to_buy": 2.21,
+      "useful_recommendation_rate": 0.596,
+      "cases_with_a_useful_pick": 16,
+      "constraint_violations": 0
+    },
+    "filter_only": {
+      "cases_with_results": 19,
+      "mean_pantry_coverage": 0.158,
+      "mean_items_to_buy": 7.95,
+      "useful_recommendation_rate": 0.018,
+      "cases_with_a_useful_pick": 1,
+      "constraint_violations": 0
+    },
+    "random": {
+      "cases_with_results": 19,
+      "mean_pantry_coverage": 0.163,
+      "mean_items_to_buy": 7.05,
+      "useful_recommendation_rate": 0.035,
+      "cases_with_a_useful_pick": 2,
+      "constraint_violations": 0
+    },
+    "latency_ms": {
+      "mean": 487.4,
+      "median": 445.6,
+      "max": 924.8
+    },
+    "cases": [
+      {
+        "case": 1,
+        "pantry": "chicken, rice, garlic, onion, salt",
+        "equipment": [
+          "skillet"
+        ],
+        "window_minutes": 45,
+        "candidates_after_filters": 791,
+        "bread_titles": [
+          "Scrambled eggs and olives",
+          "Tex-Mex Mexican Rice recipe from Gigi",
+          "Oyster Stew"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.5222222222222223,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.6666666666666666,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.1972934472934473,
+          "mean_missing": 8,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.14166666666666666,
+          "mean_missing": 6.666666666666667,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 763.2
+      },
+      {
+        "case": 2,
+        "pantry": "eggs, butter, milk, salt, bread",
+        "equipment": [
+          "skillet"
+        ],
+        "window_minutes": 20,
+        "candidates_after_filters": 243,
+        "bread_titles": [
+          "Extra Tasty Scrambled Eggs",
+          "Sauteed Radishes",
+          "Savory French Toast"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.7222222222222222,
+          "mean_missing": 1,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.19206349206349205,
+          "mean_missing": 5.666666666666667,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.28888888888888886,
+          "mean_missing": 3.6666666666666665,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "bread_ms": 815.5
+      },
+      {
+        "case": 3,
+        "pantry": "pasta, garlic, olive oil, parmesan cheese, salt",
+        "equipment": [
+          "stovetop"
+        ],
+        "window_minutes": 40,
+        "candidates_after_filters": 673,
+        "bread_titles": [
+          "Popcorn With Rosemary Infused Oil",
+          "Spanish Omelet",
+          "Lavash Chips"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.5555555555555556,
+          "mean_missing": 1.6666666666666667,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.21331908831908833,
+          "mean_missing": 8,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.17845117845117844,
+          "mean_missing": 6.666666666666667,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 779.3
+      },
+      {
+        "case": 4,
+        "pantry": "ground beef, onion, tomatoes, chili powder, kidney beans",
+        "equipment": [
+          "stovetop",
+          "skillet"
+        ],
+        "window_minutes": 90,
+        "candidates_after_filters": 739,
+        "bread_titles": [
+          "Umbido (Beetroot Leaf Stew)",
+          "Taco Skillet Burgers",
+          "Maysie's Skillet Yellow Squash"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.4984126984126984,
+          "mean_missing": 2.6666666666666665,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.21367521367521367,
+          "mean_missing": 8.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.1114996114996115,
+          "mean_missing": 9,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 439.1
+      },
+      {
+        "case": 5,
+        "pantry": "potatoes, butter, milk, salt, pepper",
+        "equipment": [
+          "stovetop",
+          "oven"
+        ],
+        "window_minutes": 60,
+        "candidates_after_filters": 1929,
+        "bread_titles": [
+          "Sauteed Radishes",
+          "Cheaters Oregano Bread",
+          "Very Easy Hash Brown"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.6944444444444444,
+          "mean_missing": 1,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.23148148148148148,
+          "mean_missing": 6.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.17261904761904762,
+          "mean_missing": 6.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 892.2
+      },
+      {
+        "case": 6,
+        "pantry": "oats, milk, banana, honey, cinnamon",
+        "equipment": [
+          "stovetop",
+          "microwave"
+        ],
+        "window_minutes": 20,
+        "candidates_after_filters": 89,
+        "bread_titles": [
+          "Apple Cinnamon French Toast - Camp Style",
+          "Stiff Porridge (Oshifima)",
+          "Cracked Pepper and Honey Butter Popcorn"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.3611111111111111,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.12037037037037036,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.18333333333333335,
+          "mean_missing": 5.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 210.4
+      },
+      {
+        "case": 7,
+        "pantry": "tortillas, cheddar cheese, black beans, salsa",
+        "equipment": [
+          "skillet",
+          "microwave"
+        ],
+        "window_minutes": 30,
+        "candidates_after_filters": 55,
+        "bread_titles": [
+          "Bacon and Cheese Quesadillas for Two",
+          "Breakfast Burrito",
+          "Sonoran Enchilada Pancake"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.3472222222222222,
+          "mean_missing": 3,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.14155844155844155,
+          "mean_missing": 8,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.12037037037037036,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 108.9
+      },
+      {
+        "case": 8,
+        "pantry": "salmon, lemon, garlic, olive oil, salt",
+        "equipment": [
+          "oven"
+        ],
+        "window_minutes": 60,
+        "candidates_after_filters": 664,
+        "bread_titles": [
+          "Ww Roasted Carrots",
+          "Antipasto Toast",
+          "Kale Chips"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.5555555555555556,
+          "mean_missing": 1.6666666666666667,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.09971509971509972,
+          "mean_missing": 9.333333333333334,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.1259259259259259,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 724.6
+      },
+      {
+        "case": 9,
+        "pantry": "rice, eggs, soy sauce, green onions, frozen peas",
+        "equipment": [
+          "skillet",
+          "rice cooker"
+        ],
+        "window_minutes": 40,
+        "candidates_after_filters": 275,
+        "bread_titles": [
+          "Country Egg and Green Onion Sandwich",
+          "Soupa Avgolemono (Egg-Lemon Soup)",
+          "Eggs Florentine Breakfast Menu (Lite-Bleu)"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.5,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.6666666666666666,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.1822991822991823,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.11212861212861212,
+          "mean_missing": 10.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 246.2
+      },
+      {
+        "case": 10,
+        "pantry": "chicken breast, broccoli, soy sauce, garlic, ginger",
+        "equipment": [
+          "skillet"
+        ],
+        "window_minutes": 45,
+        "candidates_after_filters": 227,
+        "bread_titles": [
+          "Campbells Beef and Broccoli Stir Fry",
+          "Saniatan's Fried Noodles",
+          "Easy Indonesian Fried Rice (Bumbu Nasi Goreng)"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.42857142857142855,
+          "mean_missing": 3,
+          "useful_rate": 0.6666666666666666,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.14604377104377103,
+          "mean_missing": 8,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.2638888888888889,
+          "mean_missing": 4.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 180.8
+      },
+      {
+        "case": 11,
+        "pantry": "lentils, onion, carrots, garlic, cumin",
+        "equipment": [
+          "stovetop"
+        ],
+        "window_minutes": 90,
+        "candidates_after_filters": 797,
+        "bread_titles": [
+          "Healthy Family-Friendly Chicken Stir-Fry",
+          "Copper Pennies",
+          "Simple Rice Side (Rice Cooker)"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.40476190476190477,
+          "mean_missing": 3.6666666666666665,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.129985754985755,
+          "mean_missing": 8.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.18703703703703703,
+          "mean_missing": 5,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 452.0
+      },
+      {
+        "case": 12,
+        "pantry": "spinach, eggs, feta cheese, onion",
+        "equipment": [
+          "skillet",
+          "oven"
+        ],
+        "window_minutes": 45,
+        "candidates_after_filters": 976,
+        "bread_titles": [
+          "Scrambled eggs and olives",
+          "Philly Steak &amp; Cheese Omelette",
+          "Tasty Omelet"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.4666666666666667,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.6666666666666666,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.09294871794871795,
+          "mean_missing": 10.333333333333334,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.12289562289562289,
+          "mean_missing": 7.666666666666667,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 427.6
+      },
+      {
+        "case": 13,
+        "pantry": "bread, peanut butter, banana, honey",
+        "equipment": [
+          "microwave"
+        ],
+        "window_minutes": 15,
+        "candidates_after_filters": 8,
+        "bread_titles": [
+          "Kid's Monkey Spread",
+          "Cracked Pepper and Honey Butter Popcorn",
+          "Peanut Butter Cookie Oatmeal"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.2976190476190476,
+          "mean_missing": 3.6666666666666665,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.3253968253968254,
+          "mean_missing": 4,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.24458874458874458,
+          "mean_missing": 6,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "bread_ms": 84.5
+      },
+      {
+        "case": 14,
+        "pantry": "canned tuna, mayonnaise, celery, bread",
+        "equipment": [],
+        "window_minutes": 20,
+        "candidates_after_filters": 0,
+        "bread_titles": [],
+        "bread": {
+          "n": 0,
+          "mean_coverage": 0.0,
+          "mean_missing": 0.0,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 0,
+          "mean_coverage": 0.0,
+          "mean_missing": 0.0,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 0,
+          "mean_coverage": 0.0,
+          "mean_missing": 0.0,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 137.5
+      },
+      {
+        "case": 15,
+        "pantry": "zucchini, tomatoes, onion, garlic, olive oil",
+        "equipment": [
+          "skillet",
+          "oven"
+        ],
+        "window_minutes": 60,
+        "candidates_after_filters": 1500,
+        "bread_titles": [
+          "Umbido (Beetroot Leaf Stew)",
+          "Egyptian Rice With Vermicelli",
+          "Antipasto Toast"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.611111111111111,
+          "mean_missing": 1.3333333333333333,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.12037037037037036,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.11125541125541126,
+          "mean_missing": 8.333333333333334,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 697.7
+      },
+      {
+        "case": 16,
+        "pantry": "chickpeas, tomatoes, onion, garlic, curry powder",
+        "equipment": [
+          "stovetop"
+        ],
+        "window_minutes": 50,
+        "candidates_after_filters": 623,
+        "bread_titles": [
+          "Umbido (Beetroot Leaf Stew)",
+          "Maysie's Skillet Yellow Squash",
+          "Bavarian Party Dip"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.4388888888888889,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.3333333333333333,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.129985754985755,
+          "mean_missing": 8.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.18055555555555555,
+          "mean_missing": 5,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 499.8
+      },
+      {
+        "case": 17,
+        "pantry": "sweet potatoes, black beans, onion, cumin, tortillas",
+        "equipment": [
+          "oven",
+          "skillet"
+        ],
+        "window_minutes": 75,
+        "candidates_after_filters": 1120,
+        "bread_titles": [
+          "Best Burgers",
+          "Beef Fajitas",
+          "Umbido (Beetroot Leaf Stew)"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.3333333333333333,
+          "mean_missing": 2,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.08831908831908832,
+          "mean_missing": 10.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.08744588744588745,
+          "mean_missing": 10.666666666666666,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 367.3
+      },
+      {
+        "case": 18,
+        "pantry": "pork chops, apples, onion, butter, salt",
+        "equipment": [
+          "skillet",
+          "oven"
+        ],
+        "window_minutes": 60,
+        "candidates_after_filters": 2155,
+        "bread_titles": [
+          "Sauteed Radishes",
+          "Oyster Stew",
+          "Scrambled eggs and olives"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.5888888888888889,
+          "mean_missing": 1.6666666666666667,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.1574074074074074,
+          "mean_missing": 7,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.14761904761904762,
+          "mean_missing": 7.666666666666667,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 924.8
+      },
+      {
+        "case": 19,
+        "pantry": "mushrooms, rice, onion, butter, chicken broth",
+        "equipment": [
+          "stovetop"
+        ],
+        "window_minutes": 60,
+        "candidates_after_filters": 879,
+        "bread_titles": [
+          "Peas Amandine",
+          "Simple Rice Side (Rice Cooker)",
+          "Philly Steak &amp; Cheese Omelette"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.6166666666666667,
+          "mean_missing": 1.6666666666666667,
+          "useful_rate": 1.0,
+          "any_useful": true,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.10897435897435898,
+          "mean_missing": 9.333333333333334,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.18518518518518517,
+          "mean_missing": 9,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 621.3
+      },
+      {
+        "case": 20,
+        "pantry": "shrimp, garlic, butter, lemon, pasta",
+        "equipment": [
+          "stovetop",
+          "skillet"
+        ],
+        "window_minutes": 40,
+        "candidates_after_filters": 416,
+        "bread_titles": [
+          "Simple Brown Rice Pilaf",
+          "Nigella's Halloumi With Chilli (Haloumi With Chili Pepper)",
+          "Sauteed Radishes"
+        ],
+        "bread": {
+          "n": 3,
+          "mean_coverage": 0.35555555555555557,
+          "mean_missing": 2.3333333333333335,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "filter_only": {
+          "n": 3,
+          "mean_coverage": 0.10900673400673401,
+          "mean_missing": 8.333333333333334,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "random": {
+          "n": 3,
+          "mean_coverage": 0.1259259259259259,
+          "mean_missing": 7.333333333333333,
+          "useful_rate": 0.0,
+          "any_useful": false,
+          "violations": 0
+        },
+        "bread_ms": 376.0
+      }
+    ]
+  },
+  "scheduling": {
+    "n_cases": 15,
+    "fallback_valid_rate": 1.0,
+    "cases": [
+      {
+        "case": 1,
+        "recipe": "Scrambled eggs and olives",
+        "steps": 5,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Thu",
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "fallback_ms": 0.26,
+        "fallback_blocks": 5,
+        "fallback_valid": true,
+        "gemini_status": "rejected by validator",
+        "gemini_blocks": 5,
+        "gemini_ms": 4297,
+        "pipeline_source": "fallback",
+        "pipeline_valid": true
+      },
+      {
+        "case": 2,
+        "recipe": "Extra Tasty Scrambled Eggs",
+        "steps": 5,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Mon",
+            "start": "17:00",
+            "end": "17:45"
+          },
+          {
+            "id": 2,
+            "day": "Tue",
+            "start": "17:00",
+            "end": "17:45"
+          }
+        ],
+        "fallback_ms": 0.14,
+        "fallback_blocks": 5,
+        "fallback_valid": true,
+        "gemini_status": "rejected by validator",
+        "gemini_blocks": 4,
+        "gemini_ms": 9178,
+        "pipeline_source": "fallback",
+        "pipeline_valid": true
+      },
+      {
+        "case": 3,
+        "recipe": "Popcorn With Rosemary Infused Oil",
+        "steps": 5,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Sat",
+            "start": "11:00",
+            "end": "12:30"
+          }
+        ],
+        "fallback_ms": 0.15,
+        "fallback_blocks": 5,
+        "fallback_valid": true,
+        "gemini_status": "rejected by validator",
+        "gemini_blocks": 5,
+        "gemini_ms": 2875,
+        "pipeline_source": "fallback",
+        "pipeline_valid": true
+      },
+      {
+        "case": 4,
+        "recipe": "Umbido (Beetroot Leaf Stew)",
+        "steps": 4,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Thu",
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "fallback_ms": 0.11,
+        "fallback_blocks": 4,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 3819,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 5,
+        "recipe": "Sauteed Radishes",
+        "steps": 3,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Mon",
+            "start": "17:00",
+            "end": "17:45"
+          },
+          {
+            "id": 2,
+            "day": "Tue",
+            "start": "17:00",
+            "end": "17:45"
+          }
+        ],
+        "fallback_ms": 0.09,
+        "fallback_blocks": 3,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 1344,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 6,
+        "recipe": "Apple Cinnamon French Toast - Camp Style",
+        "steps": 4,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Sat",
+            "start": "11:00",
+            "end": "12:30"
+          }
+        ],
+        "fallback_ms": 0.21,
+        "fallback_blocks": 4,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 3102,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 7,
+        "recipe": "Bacon and Cheese Quesadillas for Two",
+        "steps": 16,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Thu",
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "fallback_ms": 0.24,
+        "fallback_blocks": 8,
+        "fallback_valid": true,
+        "gemini_status": "rejected by validator",
+        "gemini_blocks": 17,
+        "gemini_ms": 6110,
+        "pipeline_source": "fallback",
+        "pipeline_valid": true
+      },
+      {
+        "case": 8,
+        "recipe": "Ww Roasted Carrots",
+        "steps": 1,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Mon",
+            "start": "17:00",
+            "end": "17:45"
+          },
+          {
+            "id": 2,
+            "day": "Tue",
+            "start": "17:00",
+            "end": "17:45"
+          }
+        ],
+        "fallback_ms": 0.09,
+        "fallback_blocks": 1,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 1,
+        "gemini_ms": 47570,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 9,
+        "recipe": "Country Egg and Green Onion Sandwich",
+        "steps": 5,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Sat",
+            "start": "11:00",
+            "end": "12:30"
+          }
+        ],
+        "fallback_ms": 0.13,
+        "fallback_blocks": 5,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 5,
+        "gemini_ms": 7625,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 10,
+        "recipe": "Campbells Beef and Broccoli Stir Fry",
+        "steps": 3,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Thu",
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "fallback_ms": 0.11,
+        "fallback_blocks": 3,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 3733,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 11,
+        "recipe": "Healthy Family-Friendly Chicken Stir-Fry",
+        "steps": 8,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Mon",
+            "start": "17:00",
+            "end": "17:45"
+          },
+          {
+            "id": 2,
+            "day": "Tue",
+            "start": "17:00",
+            "end": "17:45"
+          }
+        ],
+        "fallback_ms": 0.16,
+        "fallback_blocks": 8,
+        "fallback_valid": true,
+        "gemini_status": "error (ServerError)",
+        "gemini_blocks": 0,
+        "gemini_ms": 7328,
+        "pipeline_source": "fallback",
+        "pipeline_valid": true
+      },
+      {
+        "case": 12,
+        "recipe": "Scrambled eggs and olives",
+        "steps": 5,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Sat",
+            "start": "11:00",
+            "end": "12:30"
+          }
+        ],
+        "fallback_ms": 0.12,
+        "fallback_blocks": 5,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 6,
+        "gemini_ms": 25957,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 13,
+        "recipe": "Kid's Monkey Spread",
+        "steps": 6,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Thu",
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "fallback_ms": 0.12,
+        "fallback_blocks": 3,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 6,
+        "gemini_ms": 2801,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 14,
+        "recipe": "Umbido (Beetroot Leaf Stew)",
+        "steps": 4,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Mon",
+            "start": "17:00",
+            "end": "17:45"
+          },
+          {
+            "id": 2,
+            "day": "Tue",
+            "start": "17:00",
+            "end": "17:45"
+          }
+        ],
+        "fallback_ms": 0.11,
+        "fallback_blocks": 4,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 1935,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      },
+      {
+        "case": 15,
+        "recipe": "Umbido (Beetroot Leaf Stew)",
+        "steps": 4,
+        "windows": [
+          {
+            "id": 1,
+            "day": "Sat",
+            "start": "11:00",
+            "end": "12:30"
+          }
+        ],
+        "fallback_ms": 0.11,
+        "fallback_blocks": 4,
+        "fallback_valid": true,
+        "gemini_status": "valid",
+        "gemini_blocks": 4,
+        "gemini_ms": 2076,
+        "pipeline_source": "gemini",
+        "pipeline_valid": true
+      }
+    ],
+    "gemini_raw_valid_rate": 0.667,
+    "gemini_rejected": 4,
+    "gemini_errors": 1,
+    "pipeline_valid_rate": 1.0,
+    "pipeline_gemini_share": 0.667,
+    "gemini_latency_ms": {
+      "mean": 8650,
+      "median": 3819,
+      "max": 47570
+    }
+  }
+}

@@ -20,5 +20,4 @@ dist/
 .vscode/*
 !.vscode/extensions.json
 
-EVALUATION.md
 IMPLEMENTATION_PROGRESS.md

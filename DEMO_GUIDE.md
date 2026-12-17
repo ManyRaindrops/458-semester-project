@@ -1,70 +1,135 @@
 # BREAD demo guide
 
+This guide is written for the Windows + WSL setup used to record the demo:
+
+- **Repository:** `C:\Users\smirz\458-semester-project`, which WSL sees as `/mnt/c/Users/smirz/458-semester-project`.
+- **Backend:** Python virtual environment in WSL at `~/bread-venv`.
+- **Frontend:** Node.js LTS on Windows at `C:\Program Files\nodejs`.
+- **Gemini key:** in `bread-api/.env`, which is git-ignored and never committed.
+
 ## What this build uses
 
-The normal backend uses the local Food.com SQLite sample when `bread-api/data/processed/recipes.db` exists. The sample contains **6,672 recipes** selected from 522,517 source rows, spread across breakfast, main dish, lunch, pasta/rice/grains, soups/stews, and vegetables. If the processed database is absent, the backend creates the three original fixture recipes instead.
+- **Catalog:** the backend uses the local Food.com SQLite sample, `bread-api/data/processed/recipes.db`. It contains **6,672 recipes** chosen from 522,517 source rows, covering breakfast, main dish, lunch, pasta/rice/grains, soups/stews and vegetables. If the database is missing, the backend falls back to the three original fixture recipes.
+- **Scheduling:** done by **Gemini (`gemini-3.5-flash-lite`)** when `GEMINI_API_KEY` is set. Every Gemini answer is checked by a validator, and if it's invalid or the API fails, the deterministic fallback builds the plan instead. The Plan screen shows which source made the plan: "Scheduled by Gemini" or "Offline fallback schedule".
+- **Quantities:** Food.com quantity data is incomplete. Only about 21% of ingredient rows have a usable amount, so missing amounts show as "(amount not listed)".
+- **Allergens:** allergen data is unverified. Selecting any **Avoid** chip removes every recipe with unknown allergen data, which usually leaves no results. **Leave Avoid empty for the demo.**
 
-Food.com quantity data is incomplete. Only 21.65% of the retained ingredient rows have a quantity that could be safely aligned to its ingredient. Missing quantities and servings stay unknown in the UI. Allergen metadata is unverified; selecting any allergen exclusion conservatively removes recipes with unknown allergen status, which can leave no results. For a real-data demo, leave exclusions off.
+## One-time setup (already done on this machine)
 
-## Start the real-catalog demo
-
-Use the installed Conda environment. In one terminal, from the repository root:
+**Backend environment (WSL):**
 
 ```sh
-PY=/Users/hanhtoozin/miniforge3/envs/bread/bin/python
-"$PY" -m uvicorn main:app --app-dir bread-api --reload
+cd /mnt/c/Users/smirz/458-semester-project
+python3 -m venv ~/bread-venv
+~/bread-venv/bin/pip install -r bread-api/requirements.txt -r bread-api/requirements-preprocess.txt matplotlib
 ```
 
-In another terminal:
+**Gemini key:** copy `bread-api/.env.example` to `bread-api/.env` and set `GEMINI_API_KEY=...`.
+
+**Food.com database.** Download the dataset from [Kaggle: Food.com Recipes and Reviews](https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews) to `C:\Users\smirz\Downloads\archive.zip`. Then extract only `recipes.parquet` and build the database. This takes about a minute:
 
 ```sh
-cd bread-ui
+cd /mnt/c/Users/smirz/458-semester-project
+mkdir -p bread-api/data/raw
+unzip -o -j /mnt/c/Users/smirz/Downloads/archive.zip recipes.parquet -d bread-api/data/raw
+~/bread-venv/bin/python bread-api/data/preprocess.py \
+  --input bread-api/data/raw/recipes.parquet \
+  --output bread-api/data/processed/recipes.db \
+  --limit 10000 --seed 42 --batch-size 256
+```
+
+The run should report 6,672 recipes. `data/raw/` and `data/processed/` are git-ignored.
+
+**Frontend packages (PowerShell):** run `npm install` from `C:\Users\smirz\458-semester-project\bread-ui`.
+
+## Start the demo
+
+**Terminal 1, the backend in WSL.** Port 8000 is shared with Windows, so the browser can reach it:
+
+```sh
+wsl -e bash -lc "cd /mnt/c/Users/smirz/458-semester-project && ~/bread-venv/bin/python -m uvicorn main:app --app-dir bread-api --host 0.0.0.0 --port 8000"
+```
+
+**Terminal 2, the frontend in PowerShell:**
+
+```powershell
+cd C:\Users\smirz\458-semester-project\bread-ui
 npm run dev
 ```
 
-Open the Vite URL, usually `http://localhost:5173`. The regular mode calls FastAPI on port 8000. To show canned UI responses without the backend, use `npm run dev:mock` from `bread-ui` instead; mock data is not Food.com output.
+Open `http://localhost:5173`. Check that the backend is up at `http://localhost:8000/docs`.
 
-## Recommended real-data walkthrough
+To show only the canned UI without the backend, run `npm run dev:mock` instead. Mock data is not Food.com output, and its "Gemini" label is fake, so don't use it for the AI part of the video.
 
-1. On Pantry, leave **Avoid** empty for this dataset and keep the default 45-minute window and skillet selection.
-2. Enter `chicken, rice, garlic, onion, salt, mysteryfruitxyz`, then click **Find recipes**. If that specific pantry combination produces no candidates under the current data filters, try `rice, onion, salt` and keep the same time and equipment constraints.
-3. The results screen shows matched pantry items and up to three ranked recipes. An unmatched term is shown as `mysteryfruitxyz → No match`; the screen remains usable when `normalized_id` is null. Ranking scores and pantry coverage are heuristics, not relevance guarantees.
-4. Review **To buy**. A missing source amount displays as **Quantity not specified**. If the recipe has no source serving count, the UI says quantities cannot be scaled. A known zero remains zero.
-5. Choose **Build prep plan**. With no `GEMINI_API_KEY`, the deterministic fallback schedules the recipe's ordered steps into the available window. Toggle steps and shopping items, then edit a step to demonstrate the plan controls.
-6. Choose **Save plan**, open **Saved**, and reopen or delete the plan. Saved plans are kept in browser localStorage.
+## Recommended walkthrough (about 3 minutes of video)
 
-The matcher returns a pantry entry for each entered term, including unmatched terms. If no recipe satisfies the pantry, time, equipment, and exclusion constraints, the result screen explains that there are no matching recipes and offers **Edit pantry**.
+1. **Pantry:** leave **Avoid** empty, keep **Skillet** selected and keep the default Thu 6:00–6:45 PM window. Type `chicken, rice, garlic, onion, salt, mysteryfruitxyz` and click **Find recipes**.
+2. **Matching (AI component 1):**
+   - Each typed item is mapped to a catalog ingredient with a confidence, e.g. `chicken → Chicken · 99%`.
+   - Point out `mysteryfruitxyz → No match`: the matcher refuses to guess.
+   - Optionally show fuzzy matching: on the Pantry screen, type misspellings such as `tomatos, brocoli, chx breast`.
+3. **Ranking (AI component 2):**
+   - Show the score breakdown bars (pantry match, time efficiency, variety, rating quality) and "Matches X of Y listed ingredients".
+   - The first card ("Scrambled eggs and olives") is a heuristic quirk: it's very short and fast, so it scores high. **Open the second card, "Tex-Mex Mexican Rice recipe from Gigi", for the plan**, since it uses 4 of 6 ingredients.
+4. **Servings:** change servings with + / −. Amounts the recipe lists will scale; unknown ones stay "(amount not listed)".
+5. **Plan (AI component 3):** click **Build prep plan** and **wait for the progress bar to finish**. Gemini can take 5–15 seconds or more when Google is busy. Then show:
+   - the **Scheduled by Gemini** badge,
+   - the timeline inside the 6:00–6:45 window,
+   - the food-safety warning,
+   - checking off a shopping item and a step,
+   - **Edit**, then changing a step.
+6. **Save:** click **Save plan**, open **Saved**, reload the page and show the plan is still there. Plans are stored in browser localStorage.
+7. **Evidence:** cut to the charts in `evaluation/charts/`. See the next section.
 
-## Verify the nullable-metadata regression
+If Gemini is down or slow during recording, the plan still appears, labelled **Offline fallback schedule**. That's worth saying on camera: the validator and fallback are exactly what keep the app usable.
 
-Use an ingredient string that does not match the imported vocabulary, such as `rice, mysteryfruitxyz`, and click **Find recipes**. Confirm that the pantry matching area shows `mysteryfruitxyz → No match`, results or the no-results message still render, and the console has no `prettyLabel(...).replace` TypeError. To exercise the unexpected-render fallback, the app-level error boundary displays a reload message if a render exception occurs.
+## Evidence to show (from EVALUATION.md)
 
-Frontend regression checks:
+| Chart | One-line takeaway |
+|---|---|
+| `1_matching_accuracy.png` | Bread matches 91% of messy pantry entries vs 56% for exact-string lookup. |
+| `2_ranking_vs_baselines.png` | Bread's top 3 use 49% pantry ingredients vs 16% for filter-only; about 2 items to buy instead of 8. |
+| `3_scheduling_validity.png` | Raw Gemini is valid 67% of the time; with the validator and fallback, 100% of shipped plans are valid. |
+| `4_latency.png` | Ranking takes about 0.5 s; Gemini takes about 9 s on average, which is why the fallback exists. |
+
+To regenerate the evaluation (it makes about 15 live Gemini calls and takes about 3 minutes):
 
 ```sh
-cd bread-ui
-npm test
-npm run lint
-npm run build
+wsl -e bash -lc "cd /mnt/c/Users/smirz/458-semester-project && ~/bread-venv/bin/python bread-api/evaluate.py"
 ```
 
-The four Node tests cover nullable pantry IDs, malformed label inputs, nullable time/safety values, and unknown versus zero quantities. These are utility-level regression checks; run the browser walkthrough above for a visual check.
+## Checks before recording
+
+```sh
+wsl -e bash -lc "cd /mnt/c/Users/smirz/458-semester-project/bread-api && ~/bread-venv/bin/python -m unittest discover -s tests"
+```
+
+```powershell
+cd C:\Users\smirz\458-semester-project\bread-ui
+npm test; npm run lint; npm run build
+```
+
+Expected results:
+
+- **Backend:** 14 tests covering matching, filters, the database build, the fallback and the schedule validator.
+- **Frontend:** 4 tests covering unmatched pantry IDs, label formatting, nullable times and unknown vs zero quantities.
 
 ## Fixture regression scenarios
 
-These exact outcomes apply only to the original three hand-authored fixtures, not to the Food.com sample:
-
-- Pantry `chicken breast, rice, eggs, garlic, onion, soy sauce`, dairy exclusion, skillet and rice cooker, Thu 18:00–18:45 → **Chicken and Scallion Rice Bowl**, 4/5 listed ingredients, 30 minutes.
-- Pantry `eggs, rice, green onions, soy sauce`, skillet, Thu 18:00–18:20 → **Egg and Scallion Fried Rice**, 4/5 listed ingredients, 20 minutes.
-- Pantry `chickpeas, tomatos, garlick, onion`, gluten exclusion, skillet, Thu 18:00–18:45 → **Chickpea and Tomato Skillet**, 4/5 listed ingredients; `tomatos` uses fuzzy matching and `garlick` uses a curated alias.
-
-To use an isolated fixture database without replacing the imported Food.com database, start the backend with a separate path:
+These outcomes apply only to the three hand-authored fixture recipes, not to the Food.com sample. To run against the fixtures without touching the Food.com database, start the backend with a separate database path:
 
 ```sh
-RECIPE_DB_PATH=/private/tmp/bread-fixture-demo.db \
-  /Users/hanhtoozin/miniforge3/envs/bread/bin/python -m uvicorn main:app --app-dir bread-api --reload
+wsl -e bash -lc "cd /mnt/c/Users/smirz/458-semester-project && RECIPE_DB_PATH=/tmp/bread-fixture-demo.db ~/bread-venv/bin/python -m uvicorn main:app --app-dir bread-api --host 0.0.0.0 --port 8000"
 ```
 
-## Evaluation and limits
+| Pantry | Settings (all Thu from 18:00) | Expected result |
+|---|---|---|
+| `chicken breast, rice, eggs, garlic, onion, soy sauce` | dairy exclusion, skillet and rice cooker, until 18:45 | **Chicken and Scallion Rice Bowl**, 4/5 ingredients, 30 min |
+| `eggs, rice, green onions, soy sauce` | skillet, until 18:20 | **Egg and Scallion Fried Rice**, 4/5 ingredients, 20 min |
+| `chickpeas, tomatos, garlick, onion` | gluten exclusion, skillet, until 18:45 | **Chickpea and Tomato Skillet**, 4/5 ingredients |
 
-FastAPI `TestClient` verified health, ranking, scheduling fallback, invalid-window validation, and CORS against the imported catalog. The frontend API adapter contract, build, and lint also pass. A manual browser walkthrough is still recommended for the visual flow. See [EVALUATION.md](EVALUATION.md) for catalog quality, comparative latency, and verification details. Check the dataset publisher's license and version before redistributing dataset-derived content.
+In the last case, `tomatos` is matched by fuzzy matching and `garlick` by a curated alias.
+
+## Licensing note
+
+Check the Food.com dataset publisher's license and version on Kaggle before redistributing dataset-derived content. The dataset and the generated database are not committed to the repository.
