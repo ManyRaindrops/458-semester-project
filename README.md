@@ -5,9 +5,10 @@ Bread is a prototype for helping students plan meals around ingredients on hand,
 ## Current progress
 
 - The frontend has Pantry, Recipes, Plan, and Saved screens. It supports pantry text, exclusion and equipment selections, free-time windows, recipe cards, servings, a checkable/editable prep plan, a shopping checklist, and saved plans in browser `localStorage`.
-- The frontend mock mode provides canned pantry matches, three recipe cards, shopping suggestions, and schedule blocks. It demonstrates the intended interface flow; these values are not produced by the backend matcher or ranker.
-- The FastAPI app exposes `POST /api/rank` and `POST /api/schedule`. `/api/rank` currently returns one hard-coded example. `/api/schedule` uses a hard-coded recipe lookup and attempts to call Gemini when configured.
-- `bread-api/matcher.py` and `bread-api/ranker.py` are placeholders. The schedule fallback in `bread-api/scheduler.py` is also unfinished, so schedule generation may fail when Gemini is not configured or returns an error.
+- The frontend mock mode provides canned UI responses. FastAPI mode calls calculated local ranking and schedule logic.
+- `POST /api/rank` normalizes pantry terms through aliases and character 2–4-gram TF-IDF/cosine similarity, retrieves candidates through SQLite's ingredient index, applies exclusion/equipment/time filters, and uses a weighted score. Rating quality contributes only where a source rating exists.
+- `POST /api/schedule` looks up the selected recipe and validates Gemini schedule output independently. When Gemini is unconfigured or output is invalid, the backend uses a deterministic fallback schedule.
+- The runtime now uses the processed Food.com sample when `bread-api/data/processed/recipes.db` exists; otherwise it initializes the three original fixtures. The root `Recipes.csv` uses the older Food.com interactions schema and is explicitly rejected by the importer because it lacks ingredient quantities.
 
 ## Run the frontend mock
 
@@ -23,17 +24,23 @@ Open the local URL printed by Vite (usually `http://localhost:5173`). The mock m
 
 ## Run the FastAPI backend
 
-Requirements: Python 3.10 or newer and pip. From the repository root:
+From the repository root (the verified Conda environment):
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-python -m pip install fastapi uvicorn python-dotenv google-genai numpy scikit-learn
+PY=/Users/hanhtoozin/miniforge3/envs/bread/bin/python
 cd bread-api
-uvicorn main:app --reload
+"$PY" -m uvicorn main:app --reload
 ```
 
 The API is available at `http://localhost:8000`; FastAPI's interactive API page is at `http://localhost:8000/docs`.
+
+The first catalog access creates the SQLite database from the bundled fixture source. To build it explicitly:
+
+```sh
+cd bread-api
+python -c 'from database import initialize_database; print(initialize_database())'
+python -m unittest discover -s tests -v
+```
 
 To call the backend from the frontend, open a second terminal:
 
@@ -53,7 +60,53 @@ The scheduler reads `GEMINI_API_KEY` from the backend process environment or a `
 GEMINI_API_KEY=your_key_here
 ```
 
-Keep the key private and do not commit `.env`. Gemini scheduling is experimental: output is not validated against the supplied windows, and the no-key/error fallback is not implemented yet.
+Keep the key private and do not commit `.env`. Copy `bread-api/.env.example` to `bread-api/.env` and add a key only to enable Gemini. Without a key, the backend uses its deterministic schedule fallback.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  D[Food.com recipes Parquet] --> P[Bounded preprocessing]
+  P --> S[(SQLite recipes and ingredient index)]
+  S --> M[TF-IDF ingredient matcher]
+  M --> C[Indexed candidate retrieval]
+  C --> R[Constraint filtering and weighted ranking]
+  R --> A[FastAPI]
+  A --> U[React Pantry / Recipes / Plan / Saved]
+  U --> L[(Browser localStorage)]
+  A --> G[Optional Gemini scheduler]
+  G --> V[Schedule validation and local fallback]
+```
+
+The offline fixture path needs no dataset download. SQLite replaces the need for Supabase credentials or hosting for this single-user MVP.
+
+## Food.com data and preprocessing
+
+The preferred source is [Food.com Recipes and Reviews on Kaggle](https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews). The local `recipes.parquet` footer contains the expected ingredient parts, quantities, recipe instructions, durations and serving fields. The separate reviews Parquet is not used. File version and publisher license metadata were not available in the local file, so verify those on Kaggle before redistribution or commercial use. Recipe text remains subject to its original source's rights.
+
+Using the dedicated Conda environment, run from the repository root (dependencies are already installed):
+
+```sh
+PY=/Users/hanhtoozin/miniforge3/envs/bread/bin/python
+"$PY" bread-api/data/preprocess.py \
+  --input "$HOME/Downloads/archive (1)/recipes.parquet" \
+  --output bread-api/data/processed/recipes.db \
+  --limit 10000 --seed 42 --batch-size 256
+```
+
+This run scanned 522,517 source rows and retained 6,672 recipes across six practical categories after duration, ingredient-count, instruction, duplicate-content, and category filters. The 10,000 value is an upper bound, not a target. The importer validates the quantity-bearing schema and rejects the older `Recipes.csv` format. It streams Parquet batches, preserves quantity/ingredient alignment, builds a temporary SQLite database, verifies it, then atomically replaces the output. It never reads or alters raw dataset files. The generated DB and preprocessing stats are Git-ignored.
+
+## Fixture and database
+
+On first backend access, `bread-api/database.py` builds SQLite from the curated source `bread-api/recipes.json` if no processed dataset DB exists. SQLite stores recipes, ingredient aliases and indexed recipe/ingredient relations. The fixtures have explicit quantities and servings; the Food.com source may omit them and the UI displays that as unknown instead of fabricating values. Imported Food.com allergen metadata is unverified, so selecting an allergen exclusion conservatively filters those recipes.
+
+To prepare candidates from a RecipeNLG CSV, first download it yourself from [the Kaggle dataset](https://www.kaggle.com/datasets/wilmerarltstrmberg/recipe-dataset-over-2m) and review the [official RecipeNLG terms](https://recipenlg.cs.put.poznan.pl/dataset). Those terms restrict use to non-commercial research and education. Do not commit the downloaded dataset or redistribute generated candidates without confirming permission. From `bread-api`, run:
+
+```sh
+python import_recipenlg.py /path/to/RecipeNLG.csv --limit 100 --source Gathered --output /private/tmp/recipe_candidates.json
+```
+
+The script creates a staging file, not live recipes. Review ingredient names and quantities, instructions, time, equipment, dietary tags, and allergens manually before adding any record to `recipes.json`. Unknown allergen metadata is treated conservatively by the ranker.
 
 ## Main files
 
@@ -64,11 +117,15 @@ Keep the key private and do not commit `.env`. Gemini scheduling is experimental
 | `bread-ui/src/screens/` | Pantry, recipe results, plan, and saved-plan UI |
 | `bread-ui/src/utils.js` | Formatting helpers and browser local-storage persistence |
 | `bread-api/main.py` | FastAPI request models and `/api/rank`, `/api/schedule` routes |
-| `bread-api/scheduler.py` | Gemini schedule prompt and structured output schema; fallback is a TODO |
-| `bread-api/matcher.py`, `bread-api/ranker.py` | Planned ingredient matching and recipe ranking; not implemented |
+| `bread-api/scheduler.py` | Gemini scheduling, deterministic fallback, and independent schedule validation |
+| `bread-api/recipes.json` | Original fixture source |
+| `bread-api/database.py` | SQLite schema, fixture initialization, indexed candidate retrieval |
+| `bread-api/data/preprocess.py` | Bounded CSV/Parquet preprocessing and atomic database build |
+| `bread-api/ranker.py` | Cached alias/TF-IDF matcher, constraints, and weighted ranking |
+| `bread-api/import_recipenlg.py` | Converts a local RecipeNLG CSV into review-only candidates |
 
 ## Known limitations and next work
 
-There is no recipe catalog or implemented pantry normalization, constraint filtering, or scoring model. The backend rank route returns a fixed sample and does not rank based on the submitted request. The scheduler uses a temporary recipe definition, has no schedule-window validator, and lacks its fallback implementation. Consequently, mock screenshots should be described as prototype UI output, not evidence of measured recommendation accuracy or working end-to-end backend behavior.
+The processed local SQLite catalog takes precedence over the three-entry fixture after import. FastAPI/TestClient and the frontend API adapter contract have been verified against it; full browser end-to-end testing and a live port-bound server check remain unverified in this sandbox. Food.com allergen metadata is unverified, and some equipment is inferred from instructions; do not treat recommendations as allergen-safe. Only 21.65% of retained ingredient rows had a quantity that could be safely aligned to its ingredient. The weighted ranker is a heuristic, not a trained neural model. See [EVALUATION.md](EVALUATION.md) for measured results and limits.
 
-Next steps are to add a recipe dataset, implement pantry matching and ranking with exclusion/equipment/time constraints, implement and validate deterministic scheduling, and demonstrate plan generation and saving against the backend. Add automated checks and document their results as these features are completed.
+See [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md), [EVALUATION.md](EVALUATION.md), and [DEMO_GUIDE.md](DEMO_GUIDE.md) for completed work, observed fixture results, and remaining limitations.

@@ -1,12 +1,10 @@
-"""FastAPI entry point and HTTP endpoints for the Bread prototype.
+"""FastAPI entry point for the local SQLite-backed BREAD prototype."""
 
-Run from this directory with ``uvicorn main:app --reload``. The route
-responses currently contain prototype data; see the API README for details.
-"""
-
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
+from ranker import get_recipe, initialize_recommender, rank_recipes as rank_catalog_recipes
+from scheduler import create_schedule
 
 app = FastAPI()
 
@@ -17,6 +15,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.on_event("startup")
+def initialize_local_services():
+    """Initialize SQLite and cache sparse ingredient vectors once per process."""
+    initialize_recommender()
+
 class TimeWindow(BaseModel):
     """A user's available time interval, using 24-hour ``HH:MM`` strings."""
 
@@ -25,61 +28,54 @@ class TimeWindow(BaseModel):
     start: str
     end: str
 
+    @model_validator(mode="after")
+    def validate_interval(self):
+        def minutes(value: str) -> int:
+            if len(value) != 5 or value[2] != ":" or not value.replace(":", "").isdigit():
+                raise ValueError("time must use HH:MM")
+            hour, minute = map(int, value.split(":"))
+            if hour > 23 or minute > 59:
+                raise ValueError("time must be a valid 24-hour HH:MM value")
+            return hour * 60 + minute
+        if minutes(self.end) <= minutes(self.start):
+            raise ValueError("window end must be later than its start on the same day")
+        return self
+
 class RankRequest(BaseModel):
     """Inputs accepted by ``POST /api/rank``."""
 
     pantry_text: str
     exclusions: list[str]
     equipment: list[str]
-    free_windows: list[TimeWindow]
+    free_windows: list[TimeWindow] = Field(min_length=1)
 
 class ScheduleRequest(BaseModel):
     """Inputs accepted by ``POST /api/schedule``."""
 
     recipe_id: str
-    servings: int
-    free_windows: list[TimeWindow]
+    servings: int = Field(ge=1, le=24)
+    free_windows: list[TimeWindow] = Field(min_length=1)
+
+@app.get("/health")
+def health():
+    """Report API and local catalog availability."""
+    return {"status": "ok", "recipe_count": initialize_recommender()}
 
 @app.post("/api/rank")
 def rank_recipes(req: RankRequest):
-    """Return pantry matches and recipe suggestions (currently hard-coded)."""
-    # Replace with embedding matcher + linear ranker
-    return {
-        "matched_pantry": [
-            {"raw": req.pantry_text, "normalized_id": "chicken_breast", "confidence": 0.95}
-        ],
-        "top_recipes": [
-            {
-                "id": "rec_1",
-                "title": "FastAPI Chicken Stir-Fry",
-                "total_minutes": 25,
-                "total_score": 0.89,
-                "explanation": f"Filtered out {req.exclusions} and matched your {req.equipment}.",
-                "breakdown": {"pantry_coverage": 0.85, "time_fit": 1.0, "variety": 0.8},
-                "matched_ingredients": ["chicken_breast", "rice"],
-                "missing_ingredients": [
-                    {"id": "ing_soy", "name": "soy sauce", "base_qty": 2, "unit": "tbsp"}
-                ],
-            }
-        ],
-        "no_match_reason": None,
-    }
-
-from scheduler import create_schedule
+    """Rank compatible entries from the local curated recipe catalog."""
+    return rank_catalog_recipes(
+        req.pantry_text,
+        req.exclusions,
+        req.equipment,
+        [window.model_dump() for window in req.free_windows],
+    )
 
 @app.post("/api/schedule")
 def generate_schedule(req: ScheduleRequest):
-    """Build a schedule for a temporary recipe and the submitted windows."""
-    # Temporary mock recipe lookup until ranker.py/recipes.py is built
-    recipe = {
-        "id": req.recipe_id,
-        "title": "Chicken & Broccoli Rice Bowl",
-        "total_minutes": 25,
-        "steps": [
-            "Rinse rice and start cooking.",
-            "Dice chicken and broccoli florets.",
-            "Sauté chicken in skillet until internal temp reaches 165°F, then add broccoli and sauce.",
-        ],
-    }
+    """Build a schedule for a selected recipe from the local catalog."""
+    recipe = get_recipe(req.recipe_id)
+    if recipe is None:
+        raise HTTPException(status_code=404, detail="Recipe not found in catalog")
     windows_dicts = [w.model_dump() for w in req.free_windows]
     return create_schedule(recipe, req.servings, windows_dicts)

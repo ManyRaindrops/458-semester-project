@@ -1,63 +1,65 @@
 # Bread API
 
-This directory contains the FastAPI prototype for the Bread meal-planning app. It defines pantry-ranking and schedule-generation routes and a separate schedule helper. Recipe matching and ranking are still placeholders; current responses are not production recommendations.
+FastAPI service for BREAD. It uses a local SQLite recipe catalog, an indexed ingredient matcher/ranker, and optional Gemini scheduling with deterministic fallback.
 
 ## Setup and run
 
-From this directory, create and activate a virtual environment, install the imported packages, and start the development server:
+Using the verified Conda environment, from this directory:
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate        # macOS/Linux
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install fastapi uvicorn pydantic python-dotenv google-genai numpy scikit-learn
-uvicorn main:app --reload
+PY=/Users/hanhtoozin/miniforge3/envs/bread/bin/python
+"$PY" -m uvicorn main:app --reload
 ```
 
-The API runs at `http://localhost:8000`; interactive request documentation is available at `http://localhost:8000/docs`. The app currently allows browser requests from `http://localhost:5173`.
+The API runs at `http://localhost:8000`; interactive documentation is at `http://localhost:8000/docs`. Browser requests from `http://localhost:5173` are allowed by the current CORS configuration.
+
+## Recipe catalog
+
+`recipes.json` is the bundled fixture source. On first access, `database.py` builds `data/processed/recipes.db` with recipes, ingredient aliases, and indexed recipe/ingredient relations. A dataset catalog is preserved across backend starts and is not silently replaced by the fixtures. Fixture entries are original examples with hand-authored quantities and servings; they are not validated for production use.
+
+### Food.com dataset
+
+Preferred source: [Food.com Recipes and Reviews](https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews). The separate reviews file is not used. The file version and publisher license are not embedded in the local copy; verify those on the publisher page before redistributing. Do not commit the raw file or generated database.
+
+Use the verified Conda environment (dependencies are installed):
+
+```sh
+PY=/Users/hanhtoozin/miniforge3/envs/bread/bin/python
+"$PY" data/preprocess.py \
+  --input "$HOME/Downloads/archive (1)/recipes.parquet" \
+  --output data/processed/recipes.db --limit 10000 --seed 42 --batch-size 256
+```
+
+The importer streams batches, validates that ingredient-part and quantity columns are present, preserves their positional alignment, records mismatches, and keeps quantities nullable when missing or unparseable. It does not read reviews or accept the older `Recipes.csv` interactions schema, which lacks source quantities. It creates a temporary DB, checks integrity, then atomically replaces the output. Summary statistics are written to `data/processed/preprocessing_stats.json`.
+
+The completed import scanned 522,517 rows and retained 6,672 recipes across six practical categories. The 10,000 limit is an upper bound. SQLite integrity passed with no foreign-key violations. See the root `EVALUATION.md` for catalog metrics, quantity alignment quality, API checks, and performance comparisons.
+
+To prepare candidates from a locally downloaded RecipeNLG CSV, run:
+
+```sh
+python import_recipenlg.py /path/to/RecipeNLG.csv --limit 100 --source Gathered --output /private/tmp/recipe_candidates.json
+```
+
+The importer requires RecipeNLG columns `title`, `ingredients`, `directions`, `link`, `source`, and `NER`. It creates a review file and **does not** add data to the runtime catalog. Confirm the current [Kaggle listing](https://www.kaggle.com/datasets/wilmerarltstrmberg/recipe-dataset-over-2m) and [official RecipeNLG terms](https://recipenlg.cs.put.poznan.pl/dataset) before use. The official terms limit use to non-commercial research and education. Review every candidate's ingredient parsing, quantities, time, equipment, dietary tags, allergens, and directions before promotion. Do not commit the full downloaded dataset or redistribute candidates without confirming permission.
 
 ## Routes
 
 ### `POST /api/rank`
 
-Request fields:
-
-```json
-{
-  "pantry_text": "chicken, rice",
-  "exclusions": ["dairy"],
-  "equipment": ["skillet"],
-  "free_windows": [
-    {"id": 1, "day": "Thu", "start": "18:00", "end": "18:45"}
-  ]
-}
-```
-
-The current implementation returns one fixed pantry match and one fixed recipe. It does not normalize the submitted text or apply the exclusions, equipment, or time constraints to a recipe catalog.
+Accepts `pantry_text`, `exclusions`, `equipment`, and `free_windows`. Ingredient matching uses exact aliases followed by character 2–4-gram TF-IDF/cosine similarity (scikit-learn when installed, a sparse standard-library fallback otherwise). SQLite returns recipes that share matched ingredient IDs; the ranker enforces duration, known equipment and allergen-metadata policy. The weighted score uses pantry coverage, time efficiency, source rating when available, and category diversity. Missing ingredient quantities remain nullable.
 
 ### `POST /api/schedule`
 
-Request fields:
+Accepts `recipe_id`, `servings`, and `free_windows`; the recipe is looked up in the same local catalog. If `GEMINI_API_KEY` is configured, the scheduler asks Gemini for structured schedule blocks and independently validates times, windows, and overlaps. Invalid output or an unavailable service uses the deterministic fallback. A recipe that cannot fit an available window returns an empty schedule with a reason.
 
-```json
-{
-  "recipe_id": "rec_1",
-  "servings": 2,
-  "free_windows": [
-    {"id": 1, "day": "Thu", "start": "18:00", "end": "18:45"}
-  ]
-}
-```
-
-The endpoint currently looks up a temporary hard-coded recipe and passes it to `scheduler.create_schedule`. If `GEMINI_API_KEY` is available, the scheduler asks Gemini for structured schedule blocks. It does not validate the generated blocks against the requested windows. The deterministic fallback is not implemented, so a missing key or Gemini error can result in no usable schedule.
-
-To enable the Gemini call, set `GEMINI_API_KEY` in the process environment or add it to a local `.env` file in this directory. Do not commit credentials.
+To enable Gemini, set `GEMINI_API_KEY` in the process environment or in a local `.env` file. Keep credentials private and out of source control.
 
 ## Modules
 
-- `main.py` — FastAPI app, request models, CORS configuration, and route handlers.
-- `scheduler.py` — Gemini prompt/output schema and the unfinished fallback function.
-- `matcher.py` — placeholder for converting free-text pantry entries into canonical ingredient IDs.
-- `ranker.py` — placeholder for filtering and scoring recipes against student constraints.
-
-The matcher and ranker modules currently define no callable implementation. The route payload models and mock output are prototype contracts that may change as those components are built.
+- `main.py` — FastAPI request models, CORS, and route handlers.
+- `recipes.json` — bundled curated fixture source.
+- `database.py` — SQLite catalog builder, ingredient vocabulary and indexed candidate queries.
+- `data/preprocess.py` — bounded Food.com CSV/Parquet import and database verification.
+- `ranker.py` — cached TF-IDF matcher, constraint filtering, and explainable weighted score.
+- `import_recipenlg.py` — converts a local RecipeNLG CSV into a review-only candidate file.
+- `scheduler.py` — optional Gemini structured output, window validation, and deterministic fallback.

@@ -1,0 +1,2 @@
+# Required only to read the Food.com Parquet source during preprocessing.
+pyarrow>=16

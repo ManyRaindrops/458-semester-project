@@ -1,0 +1,87 @@
+{
+  "catalog_version": 1,
+  "catalog_notes": "Small original Bread prototype seed catalog. These entries are authored examples, not imported or validated Kaggle records. Verify all recipe metadata before relying on dietary or safety filters.",
+  "recipes": [
+    {
+      "id": "seed_chicken_scallion_rice",
+      "title": "Chicken and Scallion Rice Bowl",
+      "source": "Bread prototype seed recipe",
+      "source_url": null,
+      "source_type": "original_example",
+      "category": "rice_bowl",
+      "base_servings": 2,
+      "total_minutes": 30,
+      "required_equipment": ["skillet", "rice cooker"],
+      "dietary_tags": [],
+      "allergens": ["soy", "wheat"],
+      "allergens_verified": true,
+      "ingredients": [
+        {"id": "chicken_breast", "name": "chicken breast", "aliases": ["chicken", "chicken breast", "chx breast"], "base_qty": 250, "unit": "g"},
+        {"id": "white_rice", "name": "white rice", "aliases": ["rice", "white rice"], "base_qty": 1, "unit": "cup"},
+        {"id": "scallion", "name": "scallion", "aliases": ["scallion", "scallions", "green onion", "green onions"], "base_qty": 2, "unit": "stalk"},
+        {"id": "soy_sauce", "name": "soy sauce", "aliases": ["soy sauce"], "base_qty": 2, "unit": "tbsp"},
+        {"id": "garlic", "name": "garlic", "aliases": ["garlic", "garlic clove", "garlic cloves"], "base_qty": 2, "unit": "clove"}
+      ],
+      "steps": [
+        "Rinse the rice and cook it in the rice cooker according to its instructions.",
+        "Cut the chicken into bite-size pieces and slice the scallions; mince the garlic.",
+        "Cook the chicken in a skillet until the thickest pieces reach 165°F (74°C). Add garlic and soy sauce and cook briefly.",
+        "Serve the chicken over rice and top with scallions."
+      ]
+    },
+    {
+      "id": "seed_egg_scallion_fried_rice",
+      "title": "Egg and Scallion Fried Rice",
+      "source": "Bread prototype seed recipe",
+      "source_url": null,
+      "source_type": "original_example",
+      "category": "fried_rice",
+      "base_servings": 2,
+      "total_minutes": 20,
+      "required_equipment": ["skillet"],
+      "dietary_tags": ["vegetarian"],
+      "allergens": ["egg", "soy", "wheat"],
+      "allergens_verified": true,
+      "ingredients": [
+        {"id": "white_rice", "name": "cooked white rice", "aliases": ["rice", "white rice", "cooked rice", "leftover rice"], "base_qty": 2, "unit": "cup"},
+        {"id": "egg", "name": "egg", "aliases": ["egg", "eggs"], "base_qty": 2, "unit": "large"},
+        {"id": "scallion", "name": "scallion", "aliases": ["scallion", "scallions", "green onion", "green onions"], "base_qty": 2, "unit": "stalk"},
+        {"id": "frozen_peas", "name": "frozen peas", "aliases": ["peas", "frozen peas"], "base_qty": 0.5, "unit": "cup"},
+        {"id": "soy_sauce", "name": "soy sauce", "aliases": ["soy sauce"], "base_qty": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "If using freshly cooked rice, spread it out briefly so excess steam can escape.",
+        "Scramble the eggs in a skillet and set them aside.",
+        "Heat the rice and peas in the skillet, stirring until hot; add soy sauce and the cooked egg.",
+        "Stir in sliced scallions and serve while hot."
+      ]
+    },
+    {
+      "id": "seed_chickpea_tomato_skillet",
+      "title": "Chickpea and Tomato Skillet",
+      "source": "Bread prototype seed recipe",
+      "source_url": null,
+      "source_type": "original_example",
+      "category": "vegetable_skillet",
+      "base_servings": 2,
+      "total_minutes": 25,
+      "required_equipment": ["skillet"],
+      "dietary_tags": ["vegetarian", "vegan", "dairy_free", "gluten_free"],
+      "allergens": [],
+      "allergens_verified": true,
+      "ingredients": [
+        {"id": "chickpea", "name": "chickpeas", "aliases": ["chickpea", "chickpeas", "garbanzo beans", "garbanzo bean"], "base_qty": 1, "unit": "can"},
+        {"id": "tomato", "name": "tomato", "aliases": ["tomato", "tomatoes", "canned tomatoes", "diced tomatoes"], "base_qty": 1, "unit": "can"},
+        {"id": "onion", "name": "onion", "aliases": ["onion", "yellow onion"], "base_qty": 0.5, "unit": "medium"},
+        {"id": "garlic", "name": "garlic", "aliases": ["garlic", "garlic clove", "garlic cloves"], "base_qty": 2, "unit": "clove"},
+        {"id": "spinach", "name": "spinach", "aliases": ["spinach", "baby spinach"], "base_qty": 2, "unit": "cup"}
+      ],
+      "steps": [
+        "Chop the onion and mince the garlic. Drain and rinse the chickpeas.",
+        "Cook the onion in a skillet until softened, then add garlic briefly.",
+        "Add tomatoes and chickpeas; simmer until hot and the flavors combine.",
+        "Stir in spinach until wilted and serve."
+      ]
+    }
+  ]
+}

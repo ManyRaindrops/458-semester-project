@@ -13,4 +13,6 @@ export const TABS = [
 
 // Hard-constraint presets shown as chips on the Pantry screen.
 export const EXCLUSION_OPTIONS = ["peanuts", "tree_nuts", "dairy", "gluten", "shellfish"];
-export const EQUIPMENT_OPTIONS = ["skillet", "rice_cooker", "microwave", "oven", "blender"];
+export const EQUIPMENT_OPTIONS = [
+  "skillet", "stovetop", "rice_cooker", "microwave", "oven", "slow_cooker", "grill", "blender",
+];

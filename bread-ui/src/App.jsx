@@ -91,9 +91,9 @@ export default function App() {
         equipment,
         free_windows: freeWindows,
       });
-      setMatchedPantry(data.matched_pantry || []);
-      setRankedRecipes(data.top_recipes || []);
-      setNoMatchReason(data.no_match_reason || null);
+      setMatchedPantry(Array.isArray(data?.matched_pantry) ? data.matched_pantry : []);
+      setRankedRecipes(Array.isArray(data?.top_recipes) ? data.top_recipes : []);
+      setNoMatchReason(typeof data?.no_match_reason === "string" ? data.no_match_reason : null);
       setHasSearched(true);
       setTab("recipes");
     } catch (err) {
@@ -116,13 +116,14 @@ export default function App() {
       setSelectedRecipe(recipe);
       setPlanServings(servings);
       setScheduleSource(data?.source || "fallback");
-      setScheduleBlocks(data?.schedule_blocks || []);
+      setScheduleBlocks(Array.isArray(data?.schedule_blocks) ? data.schedule_blocks : []);
       setShoppingList(
-        recipe.missing_ingredients.map((item) => ({
+        (Array.isArray(recipe.missing_ingredients) ? recipe.missing_ingredients : [])
+          .filter((item) => item && typeof item === "object")
+          .map((item) => ({
           ...item,
-          qty: item.base_qty * servings,
           checked: false,
-        })),
+          })),
       );
       setTab("plan");
     } catch (err) {

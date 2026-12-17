@@ -16,7 +16,8 @@ import { formatTime } from "../utils.js";
 
 /** Screen 4: plans saved to this device (localStorage). */
 export default function SavedScreen({ plans, onOpen, onDelete, onGoPantry }) {
-  if (plans.length === 0) {
+  const safePlans = Array.isArray(plans) ? plans.filter((plan) => plan && typeof plan === "object") : [];
+  if (safePlans.length === 0) {
     return (
       <EmptyState
         Icon={BookmarkBorderIcon}
@@ -31,16 +32,24 @@ export default function SavedScreen({ plans, onOpen, onDelete, onGoPantry }) {
   return (
     <Card>
       <List disablePadding>
-        {plans.map((plan, i) => {
-          const first = plan.scheduleBlocks?.[0];
-          const when = first ? `${first.day} ${formatTime(first.start_time)} · ` : "";
+        {safePlans.map((plan, i) => {
+          const first = Array.isArray(plan.scheduleBlocks) ? plan.scheduleBlocks.find((block) => block && typeof block === "object") : null;
+          const day = typeof first?.day === "string" && first.day.trim() ? first.day : "Day not specified";
+          const time = first ? formatTime(first.start_time) : "";
+          const when = first ? `${day}${time ? ` ${time}` : ""} · ` : "";
+          const title = typeof plan.selectedRecipe?.title === "string" && plan.selectedRecipe.title.trim()
+            ? plan.selectedRecipe.title
+            : "Recipe name not specified";
+          const servings = Number.isFinite(plan.servings) && plan.servings > 0
+            ? `${plan.servings} ${plan.servings === 1 ? "serving" : "servings"}`
+            : "Servings not specified";
           return (
             <ListItem
               key={plan.id}
               disablePadding
-              divider={i < plans.length - 1}
+              divider={i < safePlans.length - 1}
               secondaryAction={
-                <IconButton edge="end" aria-label={`Delete ${plan.selectedRecipe?.title}`} onClick={() => onDelete(plan.id)}>
+                <IconButton edge="end" aria-label={`Delete ${title}`} onClick={() => onDelete(plan.id)}>
                   <DeleteOutlineIcon />
                 </IconButton>
               }
@@ -55,8 +64,8 @@ export default function SavedScreen({ plans, onOpen, onDelete, onGoPantry }) {
                   </Avatar>
                 </ListItemAvatar>
                 <ListItemText
-                  primary={plan.selectedRecipe?.title}
-                  secondary={`${when}${plan.servings} ${plan.servings === 1 ? "serving" : "servings"}`}
+                  primary={title}
+                  secondary={`${when}${servings}`}
                 />
               </ListItemButton>
             </ListItem>

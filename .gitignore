@@ -5,7 +5,20 @@ __pycache__/
 
 # Secrets & environment variables
 .env
+.DS_Store
+
+# Local Food.com source files and generated catalog (never commit dataset copies)
+Recipes.csv
+bread-api/data/raw/
+bread-api/data/processed/
 
 # Node / React (in case root gitignore doesn't cover subfolders)
 node_modules/
 dist/
+
+# Local editor settings; keep the shareable extension recommendations
+.vscode/*
+!.vscode/extensions.json
+
+EVALUATION.md
+IMPLEMENTATION_PROGRESS.md
