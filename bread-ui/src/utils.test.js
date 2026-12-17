@@ -22,6 +22,7 @@ test("real Food.com unmatched pantry response renders without normalizing null",
   const apiField = { raw: "kohlrabi", normalized_id: null, confidence: 0 };
   assert.equal(formatPantryMatch(apiField), "kohlrabi → No match");
   assert.equal(formatPantryMatch({ raw: "scallions", normalized_id: "green_onion", confidence: 0.91 }), "scallions → Green onion · 91%");
+  assert.equal(formatPantryMatch({ raw: "chicken", normalized_id: "ing_chicken_cef7e592", confidence: 0.99 }), "chicken → Chicken · 99%");
   assert.equal(formatPantryMatch({ raw: null, normalized_id: null, confidence: null }), "Pantry item not specified → No match");
 });
 
@@ -38,7 +39,7 @@ test("Food.com unknown quantity remains distinct from a real zero", () => {
     quantity_raw: "0",
     quantity_status: "exact",
   };
-  assert.equal(formatIngredientQuantity(unknownFoodComIngredient, 2, null), "Quantity not specified kohlrabi");
+  assert.equal(formatIngredientQuantity(unknownFoodComIngredient, 2, null), "kohlrabi (amount not listed)");
   assert.equal(formatIngredientQuantity(zeroFoodComIngredient, 2, null), "0 salt");
   assert.equal(formatIngredientQuantity(null, 2, null), "Quantity not specified");
 });

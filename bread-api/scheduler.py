@@ -10,13 +10,20 @@ import json
 import math
 import os
 import re
+import time
+from pathlib import Path
 from typing import Any
 
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    # Load bread-api/.env no matter which directory uvicorn is started from.
+    load_dotenv(Path(__file__).with_name(".env"))
 except ImportError:
     pass
+
+# Gemini sometimes answers 503 "high demand"; retry briefly before falling back.
+GEMINI_RETRIES = 3
+GEMINI_RETRY_DELAY_S = 1.5
 
 
 def _minutes(value: str) -> int:
@@ -140,7 +147,7 @@ def build_fallback_schedule(recipe: dict[str, Any], servings: int, free_windows:
 def _gemini_schedule(recipe: dict[str, Any], servings: int, free_windows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     # Import the optional SDK only when a key is configured.
     from google import genai
-    from google.genai import types
+    from google.genai import errors as genai_errors, types
 
     schema = {
         "type": "OBJECT", "properties": {"schedule_blocks": {
@@ -161,10 +168,18 @@ def _gemini_schedule(recipe: dict[str, Any], servings: int, free_windows: list[d
             "recipe": recipe, "servings": servings, "free_windows": free_windows,
         })
     )
-    response = client.models.generate_content(
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, temperature=0.2),
-    )
+    for attempt in range(GEMINI_RETRIES):
+        try:
+            response = client.models.generate_content(
+                model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, temperature=0.2),
+            )
+            break
+        except genai_errors.ServerError:
+            # Transient overload on Google's side; anything else falls through to the fallback.
+            if attempt == GEMINI_RETRIES - 1:
+                raise
+            time.sleep(GEMINI_RETRY_DELAY_S * (attempt + 1))
     parsed = json.loads(response.text)
     return parsed["schedule_blocks"]
 

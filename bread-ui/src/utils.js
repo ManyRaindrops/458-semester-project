@@ -15,7 +15,9 @@ export function formatTime(hhmm) {
 /** "tree_nuts" -> "Tree nuts" */
 export function prettyLabel(id) {
   if (typeof id !== "string" || id.trim() === "") return "Not specified";
-  const text = id.replace(/_/g, " ").trim();
+  // Food.com catalog IDs look like "ing_chicken_cef7e592": drop the prefix and hash.
+  const readable = id.replace(/^ing_/, "").replace(/_[0-9a-f]{8}$/, "");
+  const text = readable.replace(/_/g, " ").trim();
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -68,9 +70,10 @@ export function formatIngredientQuantity(item, servings, baseServings) {
   } else if (typeof item.quantity_raw === "string" && item.quantity_raw.trim()) {
     amount = item.quantity_raw;
   } else {
-    amount = "Quantity not specified";
+    amount = null;
   }
   const name = typeof item.name === "string" ? item.name.trim() : "";
+  if (amount === null) return name ? `${name} (amount not listed)` : "Quantity not specified";
   return name ? `${amount} ${name}` : amount;
 }
 
